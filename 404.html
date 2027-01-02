@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>الصفحة غير موجودة</title>
+  <script>
+    const path = location.pathname.replace(/\/+$/, "");
+    const redirects = {
+      "/archive": "/orwah775/archive/",
+      "/archive/": "/orwah775/archive/",
+      "/archive/about-me.html": "/orwah775/archive/about-me.html",
+      "/archive/about-me": "/orwah775/archive/about-me.html",
+      "/about-me.html": "/orwah775/archive/about-me.html",
+      "/orwah775/archive": "/orwah775/archive/",
+      "/orwah775/archive/about-me": "/orwah775/archive/about-me.html"
+    };
+    const target = redirects[path] || redirects[location.pathname];
+    if (target) location.replace(target);
+  </script>
   <style>
     body { margin:0; min-height:100vh; display:grid; place-items:center; font-family:Tahoma,Arial,sans-serif; color:#1f2d27; background:#f4f1e8; text-align:center; }
     main { width:min(560px,calc(100% - 32px)); background:#fff; border-radius:18px; padding:32px; }
