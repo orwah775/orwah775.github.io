@@ -4,10 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="5; url=https://orwah775.github.io/">
+  <meta http-equiv="refresh" content="0; url=https://orwah775.github.io/">
   <title>الصفحة غير موجودة</title>
   <script>
-    const path = location.pathname.replace(/\/+$/, "");
+    let path;
+    try {
+      path = decodeURIComponent(location.pathname).replace(/\/+$/, "");
+    } catch {
+      path = location.pathname.replace(/\/+$/, "");
+    }
     const redirects = {
       "/archive": "/orwah775/archive/",
       "/archive/": "/orwah775/archive/",
